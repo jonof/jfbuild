@@ -9,6 +9,8 @@
 /* Begin PBXBuildFile section */
 		AB0427BD2E7669CA00E2A322 /* gamecontrollerdb.txt in Resources */ = {isa = PBXBuildFile; fileRef = AB0427BC2E7669CA00E2A322 /* gamecontrollerdb.txt */; };
 		AB053FAF0A33136D00FA2918 /* startwin.game.nib in Resources */ = {isa = PBXBuildFile; fileRef = AB053FAE0A33136D00FA2918 /* startwin.game.nib */; };
+		AB1EE07530C690A3004248F1 /* UniformTypeIdentifiers.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AB1EE07430C690A3004248F1 /* UniformTypeIdentifiers.framework */; };
+		AB1EE07A30C690AA004248F1 /* UniformTypeIdentifiers.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AB1EE07430C690A3004248F1 /* UniformTypeIdentifiers.framework */; };
 		AB3930032B942820002B0F5D /* klist in Copy additional editor tools */ = {isa = PBXBuildFile; fileRef = AB3930022B942814002B0F5D /* klist */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		AB3DEDA21BD23DAB0009D070 /* Game Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AB3DEDA11BD23DAB0009D070 /* Game Images.xcassets */; };
 		AB3DEDA41BD23EE70009D070 /* Editor Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AB3DEDA31BD23EE70009D070 /* Editor Images.xcassets */; };
@@ -242,6 +244,7 @@
 /* Begin PBXFileReference section */
 		AB0427BC2E7669CA00E2A322 /* gamecontrollerdb.txt */ = {isa = PBXFileReference; lastKnownFileType = text; name = gamecontrollerdb.txt; path = ../kenbuild/rsrc/gamecontrollerdb.txt; sourceTree = "<group>"; };
 		AB053FAE0A33136D00FA2918 /* startwin.game.nib */ = {isa = PBXFileReference; lastKnownFileType = wrapper.nib; path = startwin.game.nib; sourceTree = SOURCE_ROOT; };
+		AB1EE07430C690A3004248F1 /* UniformTypeIdentifiers.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UniformTypeIdentifiers.framework; path = System/Library/Frameworks/UniformTypeIdentifiers.framework; sourceTree = SDKROOT; };
 		AB3DEDA11BD23DAB0009D070 /* Game Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Game Images.xcassets"; sourceTree = "<group>"; };
 		AB3DEDA31BD23EE70009D070 /* Editor Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Editor Images.xcassets"; sourceTree = "<group>"; };
 		AB3E07650A33068500FF2442 /* startwin.editor.nib */ = {isa = PBXFileReference; lastKnownFileType = wrapper.nib; path = startwin.editor.nib; sourceTree = SOURCE_ROOT; };
@@ -279,6 +282,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AB1EE07530C690A3004248F1 /* UniformTypeIdentifiers.framework in Frameworks */,
 				AB43D737219DAA3300718BCE /* SDL2.framework in Frameworks */,
 				AB73604B0A29AD5F003261DC /* libengine.a in Frameworks */,
 				AB7361230A29B9D4003261DC /* SDL2.framework in Frameworks */,
@@ -291,6 +295,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AB1EE07A30C690AA004248F1 /* UniformTypeIdentifiers.framework in Frameworks */,
 				AB73605B0A29ADB7003261DC /* libeditor.a in Frameworks */,
 				AB73605A0A29ADB5003261DC /* libengine.a in Frameworks */,
 				AB3FE4680C0433D000D5DBDC /* libeditorsupp.a in Frameworks */,
@@ -392,6 +397,7 @@
 		AB7361210A29B9B1003261DC /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				AB1EE07430C690A3004248F1 /* UniformTypeIdentifiers.framework */,
 				AB73612C0A29BA7A003261DC /* AppKit.framework */,
 				AB7361280A29BA60003261DC /* CoreFoundation.framework */,
 				AB7361220A29B9D4003261DC /* SDL2.framework */,
@@ -665,7 +671,7 @@
 				);
 				GCC_WARN_PEDANTIC = YES;
 				HEADER_SEARCH_PATHS = ../include;
-				MACOSX_DEPLOYMENT_TARGET = 10.15;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
 				ONLY_ACTIVE_ARCH = YES;
 				PREBINDING = NO;
 				WARNING_CFLAGS = (
@@ -694,7 +700,7 @@
 				);
 				GCC_WARN_PEDANTIC = YES;
 				HEADER_SEARCH_PATHS = ../include;
-				MACOSX_DEPLOYMENT_TARGET = 10.15;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
 				PREBINDING = NO;
 				WARNING_CFLAGS = (
 					"-W",

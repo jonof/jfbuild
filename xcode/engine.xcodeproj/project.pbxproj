@@ -37,6 +37,10 @@
 
 /* Begin PBXBuildFile section */
 		AB1751270CEF5AF8003AF128 /* SDL2.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AB1751260CEF5AF8003AF128 /* SDL2.framework */; };
+		AB1EE07330C6908E004248F1 /* UniformTypeIdentifiers.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AB1EE07230C6908E004248F1 /* UniformTypeIdentifiers.framework */; };
+		AB1EE07B30C690D0004248F1 /* UniformTypeIdentifiers.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AB1EE07230C6908E004248F1 /* UniformTypeIdentifiers.framework */; };
+		AB1EE07C30C690D6004248F1 /* UniformTypeIdentifiers.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AB1EE07230C6908E004248F1 /* UniformTypeIdentifiers.framework */; };
+		AB1EE07D30C690DB004248F1 /* UniformTypeIdentifiers.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AB1EE07230C6908E004248F1 /* UniformTypeIdentifiers.framework */; };
 		AB392FEE2B9427BA002B0F5D /* compat.c in Sources */ = {isa = PBXBuildFile; fileRef = AB735F510A29A39C003261DC /* compat.c */; };
 		AB392FEF2B9427BA002B0F5D /* osxbits.m in Sources */ = {isa = PBXBuildFile; fileRef = AB735F5C0A29A39C003261DC /* osxbits.m */; };
 		AB392FF12B9427BA002B0F5D /* AppKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AB7029840AEB2D69004FCD2A /* AppKit.framework */; };
@@ -210,6 +214,7 @@
 
 /* Begin PBXFileReference section */
 		AB1751260CEF5AF8003AF128 /* SDL2.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SDL2.framework; path = frameworks/SDL2.framework; sourceTree = SOURCE_ROOT; };
+		AB1EE07230C6908E004248F1 /* UniformTypeIdentifiers.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UniformTypeIdentifiers.framework; path = System/Library/Frameworks/UniformTypeIdentifiers.framework; sourceTree = SDKROOT; };
 		AB392FF52B9427BA002B0F5D /* klist */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = klist; sourceTree = BUILT_PRODUCTS_DIR; };
 		AB392FF62B9427E5002B0F5D /* klist.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = klist.c; sourceTree = "<group>"; };
 		AB3B2A0D0EE3FC0400944CD1 /* hightile.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = hightile.c; sourceTree = "<group>"; };
@@ -319,6 +324,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AB1EE07D30C690DB004248F1 /* UniformTypeIdentifiers.framework in Frameworks */,
 				AB392FF12B9427BA002B0F5D /* AppKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -334,6 +340,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AB1EE07330C6908E004248F1 /* UniformTypeIdentifiers.framework in Frameworks */,
 				AB7029850AEB2D69004FCD2A /* AppKit.framework in Frameworks */,
 				AB1751270CEF5AF8003AF128 /* SDL2.framework in Frameworks */,
 			);
@@ -357,6 +364,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AB1EE07B30C690D0004248F1 /* UniformTypeIdentifiers.framework in Frameworks */,
 				ABAE9C460F0CC86E00A528DC /* AppKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -365,6 +373,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AB1EE07C30C690D6004248F1 /* UniformTypeIdentifiers.framework in Frameworks */,
 				ABAE9C4D0F0CCCCF00A528DC /* AppKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -421,6 +430,7 @@
 		AB7029790AEB2D0B004FCD2A /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				AB1EE07230C6908E004248F1 /* UniformTypeIdentifiers.framework */,
 				AB1751260CEF5AF8003AF128 /* SDL2.framework */,
 				AB7029840AEB2D69004FCD2A /* AppKit.framework */,
 			);
@@ -1118,7 +1128,7 @@
 				);
 				GCC_WARN_PEDANTIC = YES;
 				HEADER_SEARCH_PATHS = "$(PROJECT_DIR)/../src";
-				MACOSX_DEPLOYMENT_TARGET = 10.15;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
 				ONLY_ACTIVE_ARCH = YES;
 				SKIP_INSTALL = YES;
 				WARNING_CFLAGS = (
@@ -1149,7 +1159,7 @@
 				);
 				GCC_WARN_PEDANTIC = YES;
 				HEADER_SEARCH_PATHS = "$(PROJECT_DIR)/../src";
-				MACOSX_DEPLOYMENT_TARGET = 10.15;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
 				SKIP_INSTALL = YES;
 				WARNING_CFLAGS = (
 					"-W",

@@ -38,12 +38,13 @@ char *osx_getsupportdir(int global)
 
 #ifdef HAVE_OSX_FRAMEWORKS
 #import <AppKit/AppKit.h>
+#import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
 
 int wmosx_filechooser(const char *initialdir, const char *initialfile, const char *type, int foropen, char **choice)
 {
     NSSavePanel *panel = nil;
     NSModalResponse resp;
-    NSArray *filetypes = [[NSArray alloc] initWithObjects:[NSString stringWithUTF8String:type], nil];
+    NSArray<UTType*> *filetypes = [[NSArray alloc] initWithObjects:[UTType typeWithFilenameExtension:[NSString stringWithUTF8String:type]], nil];
     NSURL *initialdirurl = [NSURL fileURLWithPath:[NSString stringWithUTF8String:initialdir]];
 
     *choice = NULL;
@@ -56,7 +57,7 @@ int wmosx_filechooser(const char *initialdir, const char *initialfile, const cha
             [panel setNameFieldStringValue:[NSString stringWithUTF8String:initialfile]];
         }
     }
-    [panel setAllowedFileTypes:filetypes];
+    [panel setAllowedContentTypes:filetypes];
     [panel setDirectoryURL:initialdirurl];
 
     resp = [panel runModal];
