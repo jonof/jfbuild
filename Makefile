@@ -200,7 +200,7 @@ klist$(EXESUFFIX): $(TOOLS)/klist.$o $(ENGINELIB)
 transpal$(EXESUFFIX): $(TOOLS)/transpal.$o $(ENGINELIB)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -o $@ $^ $(OURLDFLAGS)
 arttool$(EXESUFFIX): $(TOOLS)/arttool.$o
-	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -o $@ $^
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -o $@ $^ $(OURLDFLAGS)
 wad2art$(EXESUFFIX): $(TOOLS)/wad2art.$o $(ENGINELIB)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -o $@ $^ $(OURLDFLAGS)
 wad2map$(EXESUFFIX): $(TOOLS)/wad2map.$o $(ENGINELIB)
@@ -237,10 +237,10 @@ $(LIBSQUISH)/%.$o: $(LIBSQUISH)/%.cpp
 	$(CXX) $(CPPFLAGS) $(OURCPPFLAGS) $(CXXFLAGS) $(OURCXXFLAGS) -O2 -c $< -o $@
 
 $(TOOLS)/%.$o: $(TOOLS)/%.c
-	$(CC) $(CPPFLAGS) $(CFLAGS) -I$(SRC) -I$(INC) -c $< -o $@
+	$(CC) $(CPPFLAGS) $(OURCPPFLAGS) $(CFLAGS) $(OURCFLAGS) -I$(SRC) -I$(INC) -c $< -o $@
 
 $(TOOLS)/%.$o: $(TOOLS)/%.cc
-	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -c $< -o $@
+	$(CXX) $(CPPFLAGS) $(OURCPPFLAGS) $(CXXFLAGS) $(OURCXXFLAGS) -c $< -o $@
 
 # PHONIES
 kenbuild:

@@ -44,7 +44,7 @@ char *strlwr(char *s)
 {
     char *t = s;
     if (!s) return s;
-    while (*t) { *t = tolower(*t); t++; }
+    while (*t) { *t = tolower((unsigned char)*t); t++; }
     return s;
 }
 
@@ -52,7 +52,7 @@ char *strupr(char *s)
 {
     char *t = s;
     if (!s) return s;
-    while (*t) { *t = toupper(*t); t++; }
+    while (*t) { *t = toupper((unsigned char)*t); t++; }
     return s;
 }
 #endif
@@ -257,7 +257,7 @@ int Bcanonicalisefilename(char *filename, int removefn)
 	{
 		if (filename[0] && filename[1] == ':') {
 			// filename is prefixed with a drive
-			drv = toupper(filename[0])-'A' + 1;
+			drv = toupper((unsigned char)filename[0])-'A' + 1;
 			fnp += 2;
 		}
 		if (!_getdcwd(drv, cwd, sizeof(cwd))) return -1;
