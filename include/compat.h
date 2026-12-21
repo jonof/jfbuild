@@ -38,6 +38,14 @@
 # define _DARWIN_C_SOURCE 1
 #endif
 
+#ifdef __NetBSD__
+// Fixes dirfd() declaration, see https://gnats.netbsd.org/60227
+// Also fixes C++ compilation with -std=c++98
+# ifndef _NETBSD_SOURCE
+#  define _NETBSD_SOURCE 1
+# endif
+#endif
+
 #if defined(_MSC_VER)
 #define _CRT_DECLARE_NONSTDC_NAMES 0
 #endif
@@ -109,7 +117,6 @@ typedef unsigned __int64 uint64_t;
 #  define B_LITTLE_ENDIAN 0
 #  define B_BIG_ENDIAN    1
 # endif
-# define B_ENDIAN_C_INLINE 1
 
 #elif defined(__FreeBSD__) || defined(__OpenBSD__) || defined(__NetBSD__)
 # include <sys/endian.h>
@@ -120,9 +127,11 @@ typedef unsigned __int64 uint64_t;
 #  define B_LITTLE_ENDIAN 0
 #  define B_BIG_ENDIAN    1
 # endif
-# define B_SWAP64(x) __bswap64(x)
-# define B_SWAP32(x) __bswap32(x)
-# define B_SWAP16(x) __bswap16(x)
+# if defined(__FreeBSD__) || defined(__NetBSD__)
+#  define B_SWAP64(x) bswap64(x)
+#  define B_SWAP32(x) bswap32(x)
+#  define B_SWAP16(x) bswap16(x)
+# endif
 
 #elif defined(__APPLE__)
 # if defined(__LITTLE_ENDIAN__)
@@ -140,7 +149,6 @@ typedef unsigned __int64 uint64_t;
 #elif defined(_WIN32)
 # define B_LITTLE_ENDIAN 1
 # define B_BIG_ENDIAN    0
-# define B_ENDIAN_C_INLINE 1
 #endif
 
 #if !defined(B_LITTLE_ENDIAN) || !defined(B_BIG_ENDIAN)
@@ -154,10 +162,17 @@ using namespace std;
 extern "C" {
 #endif
 
-#ifdef B_ENDIAN_C_INLINE
-static inline uint16_t B_SWAP16(uint16_t s) { return (s>>8)|(s<<8); }
-static inline uint32_t B_SWAP32(uint32_t l) { return ((l>>8)&0xff00)|((l&0xff00)<<8)|(l<<24)|(l>>24); }
-static inline uint64_t B_SWAP64(uint64_t l) { return (l>>56)|((l>>40)&0xff00)|((l>>24)&0xff0000)|((l>>8)&0xff000000)|((l&255)<<56)|((l&0xff00)<<40)|((l&0xff0000)<<24)|((l&0xff000000)<<8); }
+#ifndef B_SWAP16
+#define B_SWAP16 B_swap16
+static inline uint16_t B_swap16(uint16_t s) { return (s>>8)|(s<<8); }
+#endif
+#ifndef B_SWAP32
+#define B_SWAP32 B_swap32
+static inline uint32_t B_swap32(uint32_t l) { return ((l>>8)&0xff00)|((l&0xff00)<<8)|(l<<24)|(l>>24); }
+#endif
+#ifndef B_SWAP64
+#define B_SWAP64 B_swap64
+static inline uint64_t B_swap64(uint64_t l) { return (l>>56)|((l>>40)&0xff00)|((l>>24)&0xff0000)|((l>>8)&0xff000000)|((l&255)<<56)|((l&0xff00)<<40)|((l&0xff0000)<<24)|((l&0xff000000)<<8); }
 #endif
 
 static inline float B_SWAPFLOAT(float f) {

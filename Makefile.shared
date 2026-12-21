@@ -3,8 +3,8 @@
 ENGINELIB=libengine.a
 EDITORLIB=libbuild.a
 
-SDL2CONFIG?=$(shell which sdl2-config || which false)
-PKGCONFIG?=$(shell which pkg-config || which false)
+SDL2CONFIG?=$(shell which sdl2-config 2>/dev/null || which false)
+PKGCONFIG?=$(shell which pkg-config 2>/dev/null || which false)
 export SDL2CONFIG PKGCONFIG
 
 BUILDCFLAGS=
@@ -20,6 +20,9 @@ BUILDLDFLAGS=-lm
 #  macOS: x86_64-apple-darwin18.2.0
 #  mingw32: x86_64-w64-mingw32 i686-w64-mingw32
 #  FreeBSD: x86_64-unknown-freebsd10.4
+#  NetBSD: aarch64--netbsd aarch64_be--netbsd armv7--netbsdelf-eabihf armv7eb--netbsdelf-eabihf
+#  OpenBSD: aarch64-unknown-openbsd8.0
+#  Haiku: x86_64-unknown-haiku
 TARGETMACHINE?=$(strip $(shell $(CC) -dumpmachine))
 export TARGETMACHINE
 
@@ -28,7 +31,7 @@ ifndef PLATFORM
 	ifneq (,$(findstring -linux,$(TARGETMACHINE)))
 		PLATFORM=LINUX
 	endif
-	ifneq (,$(findstring -freebsd,$(TARGETMACHINE)))
+	ifneq (,$(strip $(foreach w,freebsd netbsd openbsd,$(findstring -$(w),$(TARGETMACHINE)))))
 		PLATFORM=BSD
 	endif
 	ifneq (,$(findstring -mingw32,$(TARGETMACHINE)))
@@ -43,25 +46,16 @@ ifndef PLATFORM
 endif
 ifndef ARCHITECTURE
 	ARCHITECTURE=UNKNOWN
-	ifneq (,$(findstring aarch64-,$(TARGETMACHINE)))
+	ifneq (,$(strip $(foreach w,aarch64 aarch64_be,$(findstring $(w)-,$(TARGETMACHINE)))))
 		ARCHITECTURE=ARM_64
 	endif
-	ifneq (,$(findstring arm-,$(TARGETMACHINE)))
+	ifneq (,$(strip $(foreach w,arm armv7 armv7eb,$(findstring $(w)-,$(TARGETMACHINE)))))
 		ARCHITECTURE=ARM
 	endif
 	ifneq (,$(findstring x86_64-,$(TARGETMACHINE)))
 		ARCHITECTURE=X86_64
 	endif
-	ifneq (,$(findstring i386-,$(TARGETMACHINE)))
-		ARCHITECTURE=X86
-	endif
-	ifneq (,$(findstring i486-,$(TARGETMACHINE)))
-		ARCHITECTURE=X86
-	endif
-	ifneq (,$(findstring i586-,$(TARGETMACHINE)))
-		ARCHITECTURE=X86
-	endif
-	ifneq (,$(findstring i686-,$(TARGETMACHINE)))
+	ifneq (,$(strip $(foreach w,i386 i486 i586 i686,$(findstring $(w)-,$(TARGETMACHINE)))))
 		ARCHITECTURE=X86
 	endif
 endif
@@ -74,6 +68,13 @@ else
 	RENDERTYPE=SDL
 	EXESUFFIX=
 
+	ifeq ($(PLATFORM),LINUX)
+		BUILDLDFLAGS+= -ldl
+	endif
+	ifeq ($(PLATFORM),BSD)
+		BUILDCPPFLAGS+= $(shell $(PKGCONFIG) --cflags gl 2>/dev/null || echo -I/usr/pkg/include -I/usr/local/include)
+		BUILDLDFLAGS+= $(shell $(PKGCONFIG) --libs-only-L gl 2>/dev/null || echo -L/usr/pkg/lib -L/usr/local/lib)
+	endif
 	ifeq ($(PLATFORM),DARWIN)
 		BUILDLDFLAGS+= -Wl,-dead_strip -Wl,-dead_strip_dylibs
 	endif
@@ -96,7 +97,7 @@ ifeq ($(RENDERTYPE),SDL)
 		ifneq (,$(shell $(PKGCONFIG) --atleast-version=3.4 gtk+-3.0 && echo yes))
 			HAVE_GTK=1
 			GTKCONFIG_CFLAGS=-DHAVE_GTK $(shell $(PKGCONFIG) --cflags gtk+-3.0)
-			GTKCONFIG_LIBS=$(shell $(PKGCONFIG) --libs gtk+-3.0) -ldl
+			GTKCONFIG_LIBS=$(shell $(PKGCONFIG) --libs gtk+-3.0)
 		else
 			HAVE_GTK=0
 		endif

@@ -35,11 +35,16 @@ Now, based on your chosen OS and compiler:
 ### Linux and BSD
 
 1. Install the compiler toolchain and SDL2 development packages, e.g.
-   * Debian 9: `sudo apt-get install build-essential libsdl2-dev`
-   * FreeBSD 11: `sudo pkg install gmake sdl2 pkgconf`
+   * Debian 9: (as root) `apt-get install build-essential libsdl2-dev`
+   * FreeBSD 15: (as root) `pkg install gmake sdl2 mesa-libs libglvnd pkgconf`
+   * NetBSD 11: (as root) `pkgin install gmake SDL2 MesaLib pkgconf`
+   * OpenBSD 8: (as root) `pkg_add gmake sdl2`
+   * Haiku: using HaikuDepot, enable 'Develop packages' in the Show menu and install the `libsdl2` and `libsdl2_devel` packages.
 2. Install GTK+ 3 development packages if you want launch windows and editor file choosers, e.g.
-   * Debian 9: `sudo apt-get install libgtk-3-dev`
-   * FreeBSD 11: `sudo pkg install gtk3`
+   * Debian 9: (as root) `apt-get install libgtk-3-dev`
+   * FreeBSD 15: (as root) `pkg install gtk3`
+   * NetBSD 11: (as root) `pkgin install gtk3+`
+   * OpenBSD 8: (as root) `pkg_add gtk+3`
 3. Open a terminal, change into the _kenbuild_ subdirectory of this cloned repository, and
    compile the test game with: `make` or `gmake` (BSD)
 4. Assuming that was successful, run the test game with: `./data/game`
