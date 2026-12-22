@@ -5,7 +5,6 @@ EDITORLIB=libbuild.a
 
 SDL2CONFIG?=$(shell which sdl2-config 2>/dev/null || which false)
 PKGCONFIG?=$(shell which pkg-config 2>/dev/null || which false)
-export SDL2CONFIG PKGCONFIG
 
 BUILDCFLAGS=
 BUILDCXXFLAGS=
@@ -61,12 +60,12 @@ ifndef ARCHITECTURE
 endif
 
 ifeq ($(PLATFORM),WINDOWS)
-	RENDERTYPE ?= WIN
-	EXESUFFIX=.exe
+	RENDERTYPE?=WIN
+	EXESUFFIX?=.exe
 	BUILDLDFLAGS+= -lmingwex -lwinmm -lws2_32 -lcomctl32 -lcomdlg32 -luxtheme -lxinput9_1_0
 else
-	RENDERTYPE=SDL
-	EXESUFFIX=
+	RENDERTYPE?=SDL
+	EXESUFFIX?=
 
 	ifeq ($(PLATFORM),LINUX)
 		BUILDLDFLAGS+= -ldl
@@ -127,3 +126,10 @@ ifneq (0,$(USE_ASM))
   BUILDCPPFLAGS+= -DUSE_ASM=$(USE_ASM)
 endif
 
+# Makefile variables that may be defined/overridden within game Makefile.user ought be passed along to jfbuild.
+BUILDMAKEVARS=CC CXX AR RANLIB HOSTCXX HOSTCXXFLAGS CFLAGS CXXFLAGS CPPFLAGS LDFLAGS \
+	RENDERTYPE SDL2CONFIG PKGCONFIG WITHOUT_GTK EXESUFFIX
+BUILDMAKEDEFINEDVARS=$(strip $(foreach w,$(BUILDMAKEVARS),$(if $(filter file,$(origin $(w))),$(w))))
+ifneq (,$(BUILDMAKEDEFINEDVARS))
+	export $(BUILDMAKEDEFINEDVARS)
+endif
