@@ -97,7 +97,7 @@ static unsigned char pakbuf[MAXPAKSIZ], playerslive[MAXPLAYERS];
 static int ipak[MAXPLAYERS][FIFSIZ], icnt0[MAXPLAYERS];
 static int opak[MAXPLAYERS][FIFSIZ], ocnt0[MAXPLAYERS], ocnt1[MAXPLAYERS];
 #define PAKMEMSIZ 4194304
-static unsigned char *pakmem; static int pakmemi = 1;
+static unsigned char *pakmem; static int pakmemi = 1, pakmemdelayedfree = 0;
 
 #define NETPORT 0x5bd9
 static SOCKET mysock = -1;
@@ -112,7 +112,14 @@ static int issameaddress(struct sockaddr *a, struct sockaddr *b);
 static const char *presentaddress(struct sockaddr *a);
 static void savesnatchhost(int other);
 
-void netuninit (void)
+static void freepakmem (void)
+{
+	free(pakmem);
+	pakmem = NULL;
+	pakmemi = 1;
+}
+
+void netuninit (int delayfree)
 {
 #ifdef _WIN32
 	if (mysock != INVALID_SOCKET) closesocket(mysock);
@@ -126,6 +133,9 @@ void netuninit (void)
 	mysock = -1;
 #endif
 	domain = PF_UNSPEC;
+
+	if (!delayfree) freepakmem();
+	else if (!pakmemdelayedfree) pakmemdelayedfree = !atexit(freepakmem);
 }
 
 int netinit (int portnum)
@@ -137,7 +147,6 @@ int netinit (int portnum)
 	unsigned int off = 0, on = 1;
 #endif
 
-	// Never freed: the games still poll for packets after uninitmultiplayers().
 	if (!pakmem && (pakmem = calloc(1, PAKMEMSIZ)) == NULL) {
 		printf("mmulti error: Can't allocate %d bytes for the packet buffer\n", PAKMEMSIZ);
 		return 0;
@@ -266,7 +275,7 @@ int netinit (int portnum)
 		return 1;
 	}
 
-	netuninit();
+	netuninit(0);
 
 	return 0;
 }
@@ -602,7 +611,10 @@ static unsigned short getcrc16 (unsigned char *buffer, int bufleng)
 	return((unsigned short)(j&65535));
 }
 
-void uninitmultiplayers (void) { netuninit(); }
+void uninitmultiplayers (void)
+{
+	netuninit(1); // Games still poll for packets after uninitmultiplayers(), so delay pakmem free.
+}
 
 static void initmultiplayers_reset(void)
 {
@@ -720,7 +732,7 @@ int initmultiplayersparms(int argc, char const * const argv[])
 		}
 		if (daindex >= MAXPLAYERS) {
 			printf("mmulti error: More than %d players provided\n", MAXPLAYERS);
-			netuninit();
+			netuninit(0);
 			return 0;
 		}
 
@@ -728,7 +740,7 @@ int initmultiplayersparms(int argc, char const * const argv[])
 			// 'self' placeholder
 			if (danetmode == MMULTI_MODE_MS) {
 				printf("mmulti: %c is not valid in master-slave mode\n", argv[i][0]);
-				netuninit();
+				netuninit(0);
 				return 0;
 			} else {
 				myconnectindex = daindex++;
@@ -739,7 +751,7 @@ int initmultiplayersparms(int argc, char const * const argv[])
 
 		if (!lookuphost(argv[i], (struct sockaddr *)&resolvhost, danetmode == MMULTI_MODE_P2P)) {
 			printf("mmulti error: Could not resolve %s\n", argv[i]);
-			netuninit();
+			netuninit(0);
 			return 0;
 		} else {
 			memcpy(&otherhost[daindex], &resolvhost, sizeof(resolvhost));
@@ -770,7 +782,7 @@ int initmultiplayersparms(int argc, char const * const argv[])
 	if (((danetmode == MMULTI_MODE_MS) && (numplayers >= 2)) || (numplayers == 2)) {
 		return 1;
 	} else {
-		netuninit();
+		netuninit(0);
 		return 0;
 	}
 }
