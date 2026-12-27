@@ -121,7 +121,7 @@ int checkvideomode(int *xdim, int *ydim, int bitspp, int fullsc, int strict)
 	return nearest;		// JBF 20031206: Returns the mode number
 }
 
-void addvalidmode(int w, int h, int bpp, int fs, int display, unsigned refresh, int extra)
+void addvalidmode(int w, int h, int bpp, int fs, int display, unsigned refresh, void *extra)
 {
 	int m;
 
@@ -155,7 +155,7 @@ void addvalidmode(int w, int h, int bpp, int fs, int display, unsigned refresh, 
 	validmodecnt++;
 }
 
-void addstandardvalidmodes(int maxx, int maxy, int bpp, int fs, int display, unsigned refresh, int extra)
+void addstandardvalidmodes(int maxx, int maxy, int bpp, int fs, int display, unsigned refresh, void *extra)
 {
 	static const int defaultres[][2] = {
 		{1920,1200}, {1920,1080}, {1600,1200}, {1680,1050}, {1600,900},

@@ -734,7 +734,7 @@ void getvalidmodes(void)
 	// Fullscreen modes
 	for (i=0; i<displaycnt; i++) {
 		// 8-bit modes upsample to the desktop.
-		addstandardvalidmodes(displays[i].mode.w, displays[i].mode.h, 8, 1, i, 0, -1);
+		addstandardvalidmodes(displays[i].mode.w, displays[i].mode.h, 8, 1, i, 0, (void*)-1);
 #if USE_POLYMOST && USE_OPENGL
 		if (glunavailable) continue;
 
@@ -743,7 +743,7 @@ void getvalidmodes(void)
 			SDL_DisplayMode mode;
 			SDL_GetDisplayMode(displays[i].index, j, &mode);
 			if (SDL_BITSPERPIXEL(mode.format) <= 8) continue;
-			addvalidmode(mode.w, mode.h, SDL_BITSPERPIXEL(mode.format), 1, i, mode.refresh_rate, j);
+			addvalidmode(mode.w, mode.h, SDL_BITSPERPIXEL(mode.format), 1, i, mode.refresh_rate, (void*)(intptr_t)j);
 		}
 #endif
 	}
@@ -754,10 +754,10 @@ void getvalidmodes(void)
 		maxx = max(maxx, displays[i].usablebounds.w);
 		maxy = max(maxy, displays[i].usablebounds.h);
 	}
-	addstandardvalidmodes(maxx, maxy, 8, 0, 0, 0, -1);
+	addstandardvalidmodes(maxx, maxy, 8, 0, 0, 0, (void*)-1);
 #if USE_POLYMOST && USE_OPENGL
 	if (!glunavailable) {
-		addstandardvalidmodes(maxx, maxy, SDL_BITSPERPIXEL(displays[0].mode.format), 0, 0, 0, -1);
+		addstandardvalidmodes(maxx, maxy, SDL_BITSPERPIXEL(displays[0].mode.format), 0, 0, 0, (void*)-1);
 	}
 #endif
 
@@ -892,7 +892,7 @@ int setvideomode(int xdim, int ydim, int bitspp, int fullsc)
 			return -1;
 		} else if ((fullsc&255) && bitspp>8) {
 			SDL_DisplayMode mode;
-			if (SDL_GetDisplayMode(displays[display].index, validmode[modenum].extra, &mode) == 0) {
+			if (SDL_GetDisplayMode(displays[display].index, (int)(intptr_t)validmode[modenum].extra, &mode) == 0) {
 				if (SDL_SetWindowDisplayMode(sdl_window, &mode) < 0) {
 					buildprintf("Error setting window display mode: %s\n", SDL_GetError());
 				}
@@ -1049,7 +1049,7 @@ int setvideomode(int xdim, int ydim, int bitspp, int fullsc)
 
 
 //
-// getdisplaynamee() -- returns a human friendly name for a particular display
+// getdisplayname() -- returns a human friendly name for a particular display
 //
 const char *getdisplayname(int display)
 {

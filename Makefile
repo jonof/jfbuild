@@ -146,7 +146,7 @@ endif
 
 # Select the system layer
 ifeq ($(RENDERTYPE),SDL)
-	ENGINEOBJS+= $(SRC)/sdlayer2.$o
+	ENGINEOBJS+= $(SRC)/sdlayer$(RENDERTYPESDLVER).$o
 	OURCFLAGS+= $(SDLCONFIG_CFLAGS)
 	OURLDFLAGS+= $(SDLCONFIG_LIBS)
 

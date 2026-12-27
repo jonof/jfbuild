@@ -3,13 +3,14 @@ on: [ push, pull_request, workflow_dispatch ]
 
 jobs:
   build-linux:
-    name: Linux polymost=${{ matrix.use_polymost }} gl=${{ matrix.use_opengl }} nogtk=${{ matrix.without_gtk || 1 }}
+    name: Linux polymost=${{ matrix.use_polymost }} gl=${{ matrix.use_opengl }} sdl=${{ matrix.sdl_ver || 2 }} nogtk=${{ matrix.without_gtk || 1 }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         use_polymost: [ 0, 1 ]
         use_opengl: [ 0, 1 ]
+        sdl_ver: [ 2, 3 ]
         exclude:
           - use_polymost: 1
             use_opengl: 0
@@ -22,17 +23,18 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y libsdl2-dev libgtk-3-dev
+          sudo apt-get install -y libsdl2-dev libsdl3-dev libgtk-3-dev
       - name: Make
         run: |
           cd "$GITHUB_WORKSPACE"
           make USE_POLYMOST=${{ matrix.use_polymost }} \
                USE_OPENGL=${{ matrix.use_opengl }} \
                WITHOUT_GTK=${{ matrix.without_gtk || 1 }} \
+               RENDERTYPESDLVER=${{ matrix.sdl_ver || 2 }} \
                USE_ASM=0 \
                all
 
@@ -53,7 +55,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Setup MSVC
         uses: ilammy/msvc-dev-cmd@v1
         with:
@@ -74,9 +76,15 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
+      - name: Cache SDL framework
+        uses: actions/cache@v6
+        with:
+          path: xcode/frameworks
+          key: third-party-osx-${{ hashfiles('xcode/fetch-sdl.sh') }}
       - name: Build
         run: |
           set -xe
           cd $GITHUB_WORKSPACE/xcode
+          xcodebuild -project game.xcodeproj -scheme fetch-deps
           xcodebuild -project game.xcodeproj -alltargets

@@ -1104,7 +1104,7 @@ static void enumdisplaymodes(CHAR *device, int display)
 	for (m=0; EnumDisplaySettings(device, m, &dm); m++) {
 		if (dm.dmBitsPerPel <= 8) continue;
 		addvalidmode(dm.dmPelsWidth, dm.dmPelsHeight, dm.dmBitsPerPel,
-			1, display, dm.dmDisplayFrequency, -1);
+			1, display, dm.dmDisplayFrequency, (void*)-1);
 	}
 }
 #endif
@@ -1195,7 +1195,7 @@ void getvalidmodes(void)
 	for (i=0; i<displaycnt; i++) {
 		// 8-bit modes upsample to the desktop.
 		addstandardvalidmodes(displays[i].bounds.right-displays[i].bounds.left,
-			displays[i].bounds.bottom-displays[i].bounds.top, 8, 1, i, 0, -1);
+			displays[i].bounds.bottom-displays[i].bounds.top, 8, 1, i, 0, (void*)-1);
 #if USE_POLYMOST && USE_OPENGL
 		if (!glunavailable) enumdisplaymodes(displays[i].device, i);
 #endif
@@ -1207,10 +1207,10 @@ void getvalidmodes(void)
 		maxx = max(maxx, displays[i].usablebounds.right-displays[i].usablebounds.left);
 		maxy = max(maxy, displays[i].usablebounds.bottom-displays[i].usablebounds.top);
 	}
-	addstandardvalidmodes(maxx, maxy, 8, 0, 0, 0, -1);
+	addstandardvalidmodes(maxx, maxy, 8, 0, 0, 0, (void*)-1);
 #if USE_POLYMOST && USE_OPENGL
 	if (!glunavailable) {
-		addstandardvalidmodes(maxx, maxy, desktopbpp, 0, 0, 0, -1);
+		addstandardvalidmodes(maxx, maxy, desktopbpp, 0, 0, 0, (void*)-1);
 	}
 #endif
 

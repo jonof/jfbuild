@@ -65,6 +65,7 @@ ifeq ($(PLATFORM),WINDOWS)
 	BUILDLDFLAGS+= -lmingwex -lwinmm -lws2_32 -lcomctl32 -lcomdlg32 -luxtheme -lxinput9_1_0
 else
 	RENDERTYPE?=SDL
+	RENDERTYPESDLVER?=
 	EXESUFFIX?=
 
 	ifeq ($(PLATFORM),LINUX)
@@ -83,11 +84,23 @@ else
 endif
 
 ifeq ($(RENDERTYPE),SDL)
-	ifneq ($(SDL2CONFIG),)
-		SDLCONFIG_CFLAGS=$(shell $(SDL2CONFIG) --cflags)
-		SDLCONFIG_LIBS=$(shell $(SDL2CONFIG) --libs)
+	ifeq (,$(RENDERTYPESDLVER))
+		RENDERTYPESDLVER:=$(shell \
+			{ $(PKGCONFIG) --exists sdl3 && echo 3; } || \
+			{ { $(PKGCONFIG) --exists sdl2 || $(SDL2CONFIG) --version >/dev/null; } && echo 2; } || \
+			echo 0 \
+		)
+	endif
+	ifeq ($(RENDERTYPESDLVER),3)
+		SDLCONFIG_CFLAGS:=$(shell $(PKGCONFIG) --cflags sdl3)
+		SDLCONFIG_LIBS:=$(shell $(PKGCONFIG) --libs sdl3)
 	else
-		$(error No $(SDL2CONFIG) could be found)
+		ifeq ($(RENDERTYPESDLVER),2)
+			SDLCONFIG_CFLAGS:=$(shell $(PKGCONFIG) --cflags sdl2 || $(SDL2CONFIG) --cflags)
+			SDLCONFIG_LIBS:=$(shell $(PKGCONFIG) --libs sdl2 || $(SDL2CONFIG) --libs)
+		else
+			RENDERTYPESDLVER:=$(error No SDL version could be found)
+		endif
 	endif
 
 	ifeq (1,$(WITHOUT_GTK))
@@ -128,7 +141,7 @@ endif
 
 # Makefile variables that may be defined/overridden within game Makefile.user ought be passed along to jfbuild.
 BUILDMAKEVARS=CC CXX AR RANLIB HOSTCXX HOSTCXXFLAGS CFLAGS CXXFLAGS CPPFLAGS LDFLAGS \
-	RENDERTYPE SDL2CONFIG PKGCONFIG WITHOUT_GTK EXESUFFIX
+	RENDERTYPE RENDERTYPESDLVER SDL2CONFIG PKGCONFIG WITHOUT_GTK EXESUFFIX
 BUILDMAKEDEFINEDVARS=$(strip $(foreach w,$(BUILDMAKEVARS),$(if $(filter file,$(origin $(w))),$(w))))
 ifneq (,$(BUILDMAKEDEFINEDVARS))
 	export $(BUILDMAKEDEFINEDVARS)

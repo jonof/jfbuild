@@ -74,7 +74,7 @@ ifeq ($(RENDERTYPE),SDL)
 	GAMECFLAGS+= $(SDLCONFIG_CFLAGS)
 	GAMELDFLAGS+= $(SDLCONFIG_LIBS)
 
-	GAMEEXEOBJS+= $(SRC)/kdmsound_sdl2.$o $(RSRC)/game_bmp.$o
+	GAMEEXEOBJS+= $(SRC)/kdmsound_sdl$(RENDERTYPESDLVER).$o $(RSRC)/game_bmp.$o
 	EDITOREXEOBJS+= $(RSRC)/build_bmp.$o
 
 	ifeq (1,$(HAVE_GTK))

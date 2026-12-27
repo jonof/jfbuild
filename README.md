@@ -20,9 +20,9 @@ Minimum system requirements
   * PowerPC 32-bit (big-endian)
   * ARM 32-bit hard-float, 64-bit
 * A modern operating system:
-  * Linux, BSD, possibly other systems supported by [SDL 2.0](http://libsdl.org/).
-  * macOS 10.15+
-  * Windows Vista, 7, 8/10+
+  * Linux, BSD, possibly other systems supported by [SDL 2 or SDL 3](http://libsdl.org/).
+  * macOS 12+
+  * Windows Vista, 7, 8/10/11+
 * Optional: 3D acceleration with OpenGL 2.0 or OpenGL ES 2.0 capable hardware.
 
 Compilation of the KenBuild test game
@@ -40,6 +40,8 @@ Now, based on your chosen OS and compiler:
    * NetBSD 11: (as root) `pkgin install gmake SDL2 MesaLib pkgconf`
    * OpenBSD 8: (as root) `pkg_add gmake sdl2`
    * Haiku: using HaikuDepot, enable 'Develop packages' in the Show menu and install the `libsdl2` and `libsdl2_devel` packages.
+
+   Where available, SDL3 may be used instead.
 2. Install GTK+ 3 development packages if you want launch windows and editor file choosers, e.g.
    * Debian 9: (as root) `apt-get install libgtk-3-dev`
    * FreeBSD 15: (as root) `pkg install gtk3`
@@ -55,10 +57,10 @@ Now, based on your chosen OS and compiler:
 2. Open _game.xcodeproj_ from within the JFBuild source code's _xcode_ folder.
 3. Select the 'game' target and then from the Product menu choose Run.
 
-The project will automatically download the SDL2 framework to _xcode/frameworks_
+The project will automatically download the SDL3 framework to _xcode/frameworks_
 upon first build. If there are problems with this process, you can manually
-fetch _SDL2-2.x.y.dmg_ from http://libsdl.org/download-2.0.php and copy
-_SDL2.framework_ found in the _.dmg_ file to _xcode/frameworks_.
+fetch _SDL3-3.x.y.dmg_ from https://github.com/libsdl-org/SDL/releases/latest and copy
+_SDL3.xcframework_ found in the _.dmg_ file to _xcode/frameworks_.
 
 ### Windows using Microsoft Visual C++ 2015 (or newer) and NMAKE
 
@@ -108,7 +110,7 @@ Test game configuration
 Settings for the KenBuild test game and its editor can be found in these locations
 depending on your operating system:
 
- * Windows 7, 8/10: `C:\Users\xxx\AppData\Local\KenBuild`
+ * Windows: `C:\Users\xxx\AppData\Local\KenBuild`
  * macOS: `/Users/xxx/Library/Application Support/KenBuild`
  * Linux: `~/.kenbuild`
 

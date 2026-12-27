@@ -13,8 +13,8 @@ int baselayer_init(void);
 int initsystem(void);
 void uninitsystem(void);
 
-void addvalidmode(int w, int h, int bpp, int fs, int display, unsigned refresh, int extra);
-void addstandardvalidmodes(int maxx, int maxy, int bpp, int fs, int display, unsigned refresh, int extra);
+void addvalidmode(int w, int h, int bpp, int fs, int display, unsigned refresh, void *extra);
+void addstandardvalidmodes(int maxx, int maxy, int bpp, int fs, int display, unsigned refresh, void *extra);
 void sortvalidmodes(void);
 
 #if USE_OPENGL

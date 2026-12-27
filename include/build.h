@@ -207,7 +207,7 @@ struct validmode_t {
 	unsigned char display; // 0 for windowed modes or the primary display.
 	unsigned short refresh;
 	short validmodeset;
-	int extra;			// *layer-defined use
+	void *extra;		// *layer-defined use
 };
 struct validmodeset_t {
 	unsigned char bpp;
